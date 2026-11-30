@@ -7,10 +7,10 @@
   --accent: #fe803d;
   --selection: #c2561d;
   --lime: #befa0a;
-  /* Design px from the 1440 x 900 Figma frame. 1px up to ~1600 x 900, then grows
-     with the window (whichever of width or height is tighter), capped at 1.6x so
-     big and ultrawide screens stay readable without blowing the page up. */
-  --u: clamp(1px, min(100vw / 1600, 100vh / 900), 1.6px);
+  /* Design px from the 1440 x 900 Figma frame. 1px up to 2560 x 1440 (a 2K monitor
+     at 100% has the same CSS size as 4K at 150%, so both look alike), then grows
+     with the window, capped at 1.5x: 4K at 100% ends up the same size too. */
+  --u: clamp(1px, min(100vw / 2560, 100vh / 1440), 1.5px);
   --col: calc(500 * var(--u));
   --ease: cubic-bezier(.22, .8, .2, 1);
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -138,9 +138,10 @@ html.tabbing :focus-visible { outline: 1px solid var(--lime); outline-offset: 3p
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: var(--placeholder);
   transition: opacity .45s var(--ease), transform .25s var(--ease);
 }
+/* Grey only without a shot: behind one it showed as a light line at the edge. */
+.card.empty { background: var(--placeholder); }
 /* Brief press before the shot opens. */
 .card.pressed { transform: scale(.98); transition-duration: .45s, .12s; }
 .card img,
@@ -150,6 +151,13 @@ html.tabbing :focus-visible { outline: 1px solid var(--lime); outline-offset: 3p
   height: 100%;
   object-fit: cover;
   transition: transform .8s var(--ease);
+}
+/* A video is drawn on whole pixels, so on a card of fractional size it can end 1px
+   short. It overhangs the card by 1px on each side and the card clips the rest. */
+.card video {
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  margin: -1px;
 }
 .card:hover img,
 .card:hover video { transform: scale(1.02); }
